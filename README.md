@@ -1,41 +1,54 @@
 # AI instructions
 
-Personal skills for AI coding assistants (Claude Code, Cursor) in the Agent Skills format.
+Personal instructions for AI coding assistants (Claude Code, Cursor). Edit them here and the changes apply to both tools.
 
 ## Layout
 
 ```
-rules/<name>.md                # always-on rules (apply to every task)
-skills/<skill-name>/SKILL.md   # one folder per skill (loaded only when relevant)
+rules/<name>.md                # always-on rules, apply to every task
+skills/<skill-name>/SKILL.md   # skills, loaded only when a request matches
 ```
 
 ## Rules (always on)
 
-| Rule | Where it's loaded |
+| Rule | Purpose |
 |---|---|
-| `rules/coding-guidelines.md` | Claude Code: imported from `~/.claude/CLAUDE.md` via `@~/Documents/dev/ai-instructions/rules/coding-guidelines.md`. Cursor: pasted into Settings → Rules → User Rules. |
+| `rules/coding-guidelines.md` | Think before coding, keep it simple, make surgical changes, verify against goals |
 
-Each `SKILL.md` starts with frontmatter:
+How rules are loaded:
 
-```markdown
----
-name: skill-name
-description: What it does and when to use it.
----
-```
+- **Claude Code:** `~/.claude/CLAUDE.md` imports each rule with a line like
+  `@~/Documents/dev/ai-instructions/rules/coding-guidelines.md`
+- **Cursor:** paste the rule into Settings → Rules → User Rules. Paste it again after editing it.
 
-## Install a skill
+## Skills (loaded when relevant)
 
-Each skill folder is linked (Windows junction) into the tools' user skill folders, so edits here apply everywhere:
+| Skill | Use it by asking... | What it does |
+|---|---|---|
+| `git-commit` | "commit this" | Commits only when asked, no AI co-author, new branch for new features, never pushes |
+| `daily-update` | "give me my daily update" | Short Done / Next / Blockers update from recent git activity |
 
-```powershell
-$src = "C:\Users\matusala.ermiyas\Documents\dev\ai-instructions\skills\<skill-name>"
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\<skill-name>" -Target $src
-New-Item -ItemType Junction -Path "$HOME\.cursor\skills\<skill-name>" -Target $src
-```
+## Add a new skill
 
-## Skills
+1. Create `skills/<skill-name>/SKILL.md` starting with this frontmatter:
 
-| Skill | Purpose |
-|---|---|
-| `git-commit` | Commit only when asked, no AI co-author, new branch per feature, never push |
+   ```markdown
+   ---
+   name: skill-name
+   description: What it does and when to use it.
+   ---
+   ```
+
+   The AI decides when to load the skill from the `description`, so say clearly when it applies.
+
+2. Link it into both tools (Windows junctions, so edits here apply everywhere):
+
+   ```powershell
+   $src = "C:\Users\matusala.ermiyas\Documents\dev\ai-instructions\skills\<skill-name>"
+   New-Item -ItemType Junction -Path "$HOME\.claude\skills\<skill-name>" -Target $src
+   New-Item -ItemType Junction -Path "$HOME\.cursor\skills\<skill-name>" -Target $src
+   ```
+
+3. Start a new session in Claude Code, or restart Cursor, so it picks up the skill.
+
+4. Add the skill to the table above.
