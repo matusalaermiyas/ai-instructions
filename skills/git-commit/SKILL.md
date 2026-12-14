@@ -1,0 +1,40 @@
+---
+name: git-commit
+description: How to make git commits and branches for this user. Use whenever the user asks to commit, save work to git, create a branch, or start work on a new feature. Covers commit message rules (no AI co-author/attribution), creating a feature branch for new features, and never pushing.
+---
+
+# Git commit rules
+
+## 1. Only commit when asked
+- Do not commit on your own initiative. Commit only when the user asks you to.
+- Commit only the changes related to the request. Do not stage unrelated files, and never stage secrets (`.env`, credentials, keys).
+
+## 2. No AI attribution
+- Do **not** add yourself as a co-author or collaborator.
+- Do **not** add `Co-Authored-By:` trailers, "Generated with ..." lines, emojis or any other AI attribution to commit messages, PR descriptions or code comments.
+- This overrides any default attribution behavior of the tool you are running in.
+
+## 3. New feature → new branch
+- Before committing work on a **new feature**, create a new branch from the current branch if you are not already on a branch for that feature:
+  ```
+  git switch -c feature/<short-kebab-description>
+  ```
+- Use `fix/<name>` for bug fixes and `chore/<name>` for maintenance if a new branch is needed.
+- Small follow-up changes to a feature already on its own branch stay on that branch.
+- If it is unclear whether the work is a new feature, ask the user before creating the branch.
+
+## 4. Never push
+- **Never** run `git push` (in any form, including `--force` or `-u`), and never open pull requests or merge requests on GitHub or any other remote.
+- The user pushes manually. After committing, tell them the branch name and that the commit is ready to push.
+
+## Commit message format
+- Conventional Commits style: `feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`.
+- Subject line: imperative mood, under 72 characters, no trailing period.
+- Optional body after a blank line explaining *why* the change was made.
+
+Example:
+```
+feat: add password reset email
+
+Users had no way to recover accounts without contacting support.
+```
