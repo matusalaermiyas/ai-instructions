@@ -15,10 +15,17 @@ description: How to make git commits and branches for this user. Use whenever th
 - This overrides any default attribution behavior of the tool you are running in.
 
 ## 3. New feature → new branch
-- Before committing work on a **new feature**, create a new branch from the current branch if you are not already on a branch for that feature:
-  ```
-  git switch -c feature/<short-kebab-description>
-  ```
+- Before committing work on a **new feature**, create a new branch if you are not already on a branch for that feature.
+- Always create the new branch from the **latest** base branch:
+  - If the conversation or the user makes clear which branch is the latest (e.g. `main`, `develop`, a release branch), use it.
+  - Otherwise, **ask the user which branch is the latest** before creating the branch. Do not guess.
+  - Update the base branch before branching from it:
+    ```
+    git switch <base-branch>
+    git pull --ff-only
+    git switch -c feature/<short-kebab-description>
+    ```
+  - If the pull fails (conflicts, no remote, uncommitted changes), stop and tell the user instead of forcing it.
 - Use `fix/<name>` for bug fixes and `chore/<name>` for maintenance if a new branch is needed.
 - Small follow-up changes to a feature already on its own branch stay on that branch.
 - If it is unclear whether the work is a new feature, ask the user before creating the branch.

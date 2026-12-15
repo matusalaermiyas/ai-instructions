@@ -25,7 +25,7 @@ How rules are loaded:
 
 | Skill | Use it by asking... | What it does |
 |---|---|---|
-| `git-commit` | "commit this" | Commits only when asked, no AI co-author, new branch for new features, never renames existing branches, never pushes |
+| `git-commit` | "commit this" | Commits only when asked, no AI co-author, new branch for new features (from the latest base branch, asks if unsure), never renames existing branches, never pushes |
 | `daily-update` | "give me my daily update" | Short Done / Next / Blockers update from recent git activity |
 
 ## Add a new skill
