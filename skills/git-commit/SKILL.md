@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: How to make git commits and branches for this user. Use whenever the user asks to commit, save work to git, create a branch, or start work on a new feature. Covers commit message rules (no AI co-author/attribution), creating a feature branch for new features, and never pushing.
+description: How to make git commits and branches for this user. Use whenever the user asks to commit, save work to git, create or rename a branch, or start work on a new feature. Covers commit message rules (no AI co-author/attribution), creating a feature branch for new features, never renaming existing branches, and never pushing.
 ---
 
 # Git commit rules
@@ -23,7 +23,11 @@ description: How to make git commits and branches for this user. Use whenever th
 - Small follow-up changes to a feature already on its own branch stay on that branch.
 - If it is unclear whether the work is a new feature, ask the user before creating the branch.
 
-## 4. Never push
+## 4. Never rename existing branches
+- **Never** rename an existing branch (`git branch -m`, `git branch -M`, or renaming on GitHub) unless the user explicitly asks you to.
+- If a branch name looks wrong, mention it to the user instead of changing it.
+
+## 5. Never push
 - **Never** run `git push` (in any form, including `--force` or `-u`), and never open pull requests or merge requests on GitHub or any other remote.
 - The user pushes manually. After committing, tell them the branch name and that the commit is ready to push.
 
