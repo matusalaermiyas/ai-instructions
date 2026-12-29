@@ -15,6 +15,7 @@ skills/<skill-name>/SKILL.md   # skills, loaded only when a request matches
 |---|---|
 | `rules/coding-guidelines.md` | Think before coding, keep it simple, make surgical changes, verify against goals |
 | `rules/agent-usage.md` | Never start agents unless asked; ask before starting any |
+| `rules/build-for-real-users.md` | Build every feature for real users: error messages with retry, loading/empty states, validation, no silent failures; ask when unclear |
 
 How rules are loaded:
 
